@@ -17,4 +17,6 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> manejarSolapamiento(SesionSolapada ex) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
     }
+
+
 }

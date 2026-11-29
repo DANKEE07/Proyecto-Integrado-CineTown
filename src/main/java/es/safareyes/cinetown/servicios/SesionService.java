@@ -2,6 +2,7 @@ package es.safareyes.cinetown.servicios;
 
 import es.safareyes.cinetown.conversores.SesionMapper;
 import es.safareyes.cinetown.dtos.CrearSesionDTO;
+import es.safareyes.cinetown.dtos.DetallesSesionDTO;
 import es.safareyes.cinetown.dtos.OcupacionDTO;
 import es.safareyes.cinetown.dtos.SesionDTO;
 import es.safareyes.cinetown.excepciones.ElementoNoEncontrado;
@@ -87,11 +88,12 @@ public class SesionService {
 
 
 
-    public SesionDTO consultarSesionPorId(Integer sesionId) {
+    @Transactional(readOnly = true)
+    public DetallesSesionDTO consultarSesionPorId(Integer sesionId) {
         Sesion sesion = sesionRepository.findById(sesionId)
                 .orElseThrow(() -> new ElementoNoEncontrado("Sala no encontrada"));
 
-        return sesionMapper.sesionToSesionDTO(sesion);
+        return sesionMapper.sesionToDetallesSesionDTO(sesion);
     }
 
 

@@ -1,6 +1,7 @@
 package es.safareyes.cinetown.controladores;
 
 import es.safareyes.cinetown.dtos.CrearSesionDTO;
+import es.safareyes.cinetown.dtos.DetallesSesionDTO;
 import es.safareyes.cinetown.dtos.SesionDTO;
 import es.safareyes.cinetown.servicios.SesionService;
 import jakarta.validation.Valid;
@@ -37,7 +38,7 @@ public class SesionController {
 
 
     @GetMapping("/api/v1/sesiones/{id}")
-    public SesionDTO buscarSesionPorId(@PathVariable Integer id) {
+    public DetallesSesionDTO buscarSesionPorId(@PathVariable Integer id) {
         return sesionService.consultarSesionPorId(id);
     }
 
