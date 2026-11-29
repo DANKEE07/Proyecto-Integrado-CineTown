@@ -37,7 +37,7 @@ public class PeliculaController {
                                                      @RequestParam(required = false) String clasificacion,
                                                      @RequestParam(required = false) String titulo,
                                                      @RequestParam(required = false) Boolean activo,
-                                                     @PageableDefault(size = 10, sort = "id", direction = Sort.Direction.ASC) Pageable page) {
+                                                     @PageableDefault(sort = "id", direction = Sort.Direction.ASC) Pageable page) {
         return peliculaService.buscarTodasLasPeliculas(genero,clasificacion,titulo,anio,activo,page);
     }
 
