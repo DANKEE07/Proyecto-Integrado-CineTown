@@ -13,6 +13,7 @@ import es.safareyes.cinetown.modelos.Sesion;
 import es.safareyes.cinetown.repositorios.IPeliculaRepository;
 import es.safareyes.cinetown.repositorios.ISalaRepository;
 import es.safareyes.cinetown.repositorios.ISesionRepository;
+import org.springframework.transaction.annotation.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.cfg.MapperBuilder;
@@ -75,6 +76,7 @@ public class SesionService {
 
 
 
+    @Transactional(readOnly = true)
     public List<SesionDTO> buscarSesionesConPeliculaYAsientos(LocalDate fecha, Integer peliculaId) {
         List<Sesion> sesiones = sesionRepository.buscarSesiones(fecha, peliculaId);
 
