@@ -8,6 +8,8 @@ public record DetallesSesionDTO(
         SalaSesionDTO sala,
         int plazasDisponibles,
         LocalDateTime fechaHoraInicio,
-        LocalDateTime fechaHoraFin
+        LocalDateTime fechaHoraFin,
+        Float precioBase,
+        Float precio
 ) {
 }

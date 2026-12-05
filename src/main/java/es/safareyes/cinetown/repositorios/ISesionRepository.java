@@ -13,6 +13,8 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Repository
+
+
 public interface ISesionRepository extends JpaRepository<Sesion, Integer> {
 
 
@@ -24,7 +26,8 @@ public interface ISesionRepository extends JpaRepository<Sesion, Integer> {
 
     @Query(value = "    SELECT s.* FROM sesion s\n" +
             "    WHERE (CAST(:fecha AS DATE) IS NULL OR CAST(s.fecha_hora_inicio AS DATE) = CAST(:fecha AS DATE))\n" +
-            "      AND (CAST(:peliculaId AS INTEGER) IS NULL OR s.id_pelicula = CAST(:peliculaId AS INTEGER))", nativeQuery = true)
+            "      AND (CAST(:peliculaId AS INTEGER) IS NULL OR s.id_pelicula = CAST(:peliculaId AS INTEGER))\n" +
+            "    ORDER BY s.fecha_hora_inicio", nativeQuery = true)
     List<Sesion> buscarSesiones(
             @Param("fecha") LocalDate fecha,
             @Param("peliculaId") Integer peliculaId

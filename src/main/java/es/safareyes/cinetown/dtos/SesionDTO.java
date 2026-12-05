@@ -10,7 +10,11 @@ public record SesionDTO(
         Integer id,
         PeliculaSesionDTO pelicula,
         SalaSesionDTO sala,
-        int plazasDisponibles
+        int plazasDisponibles,
+        LocalDateTime fechaHoraInicio,
+        LocalDateTime fechaHoraFin,
+        Float precioBase,
+        Float precio
 
 ) {
 }
