@@ -139,8 +139,8 @@ ALTER TABLE compra ADD COLUMN codigo VARCHAR(8) UNIQUE;
 SET search_path TO cinetown;
 
 ALTER TABLE usuario
-    ADD COLUMN rol VARCHAR(20) NOT NULL DEFAULT "CLIENTE"
-        CHECK (rol IN ("ADMIN", "TAQUILLA", "CLIENTE"));
 
+    ADD COLUMN rol VARCHAR(20) NOT NULL DEFAULT 'CLIENTE'
+        CHECK (rol IN ('ADMIN', 'TAQUILLA', 'CLIENTE'));
 
-SELECT setval(pg_get_serial_sequence("usuario", "id"), (SELECT MAX(id) FROM usuario));
+SELECT setval(pg_get_serial_sequence('usuario', 'id'), (SELECT MAX(id) FROM usuario));
