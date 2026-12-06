@@ -135,6 +135,12 @@ public class CompraService {
 
 
 
+    // Compras de un solo usuario (para el rol CLIENTE)
+    public List<CompraDTO> consultarComprasDeUsuario(Integer idUsuario) {
+        return compraMapper.toDTO(compraRepository.findByUsuarioIdOrderByFechaCompraDesc(idUsuario));
+    }
+
+
     // Consultar todas las compras
     public List<CompraDTO> consultarTodasLasCompras() {
 

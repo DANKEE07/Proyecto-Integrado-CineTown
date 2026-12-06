@@ -1,6 +1,7 @@
 package es.safareyes.cinetown.controladores;
 
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import es.safareyes.cinetown.dtos.OcupacionDTO;
 import es.safareyes.cinetown.servicios.SesionService;
 import lombok.AllArgsConstructor;
@@ -23,6 +24,7 @@ public class InformeController {
 
     private final SesionService sesionService;
 
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/ocupacion")
     public List<OcupacionDTO> consultarOcupacion(@RequestParam LocalDate fecha) {
         return sesionService.consultarOcupacionPorSesion(fecha);

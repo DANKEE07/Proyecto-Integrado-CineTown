@@ -27,6 +27,10 @@ public class Usuario {
     @Column(name = "password")
     private String password;
 
+    // ADMIN, TAQUILLA o CLIENTE
+    @Column(name = "rol")
+    private String rol;
+
     @OneToMany(mappedBy = "usuario")
     private List<Compra> compras = new ArrayList<>();
 }

@@ -1,5 +1,6 @@
 package es.safareyes.cinetown.controladores;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import es.safareyes.cinetown.dtos.CambiarEstadoPeliculaDTO;
 import es.safareyes.cinetown.dtos.CrearPeliculaDTO;
 import es.safareyes.cinetown.dtos.PeliculaDTO;
@@ -30,6 +31,7 @@ public class PeliculaController {
 
 
 
+
     @Transactional(readOnly = true)
     @GetMapping()
     public Page<PeliculaDTO> buscarTodasLasPeliculas(@RequestParam(required = false) String genero,
@@ -43,6 +45,7 @@ public class PeliculaController {
 
 
 
+
     @PostMapping()
     public PeliculaDTO crearPelicula(@Valid @RequestBody CrearPeliculaDTO dto) {
         return peliculaService.crearPelicula(dto);
@@ -50,10 +53,12 @@ public class PeliculaController {
 
 
 
+
     @PutMapping("/{id}")
     public PeliculaDTO modificarPelicula(@PathVariable Integer id, @Valid @RequestBody CrearPeliculaDTO dto) {
         return peliculaService.modificarPelicula(id, dto);
     }
+
 
 
 
@@ -65,6 +70,7 @@ public class PeliculaController {
 
     // Ver la recaudación del dinero total
     // (Si una pelicula está deasctivada, sale null en el postman)
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/{id}/recaudacion")
     public RecaudacionDTO consultarRecaudacion(@PathVariable Integer id) {
         return peliculaService.consultarRecaudacion(id);

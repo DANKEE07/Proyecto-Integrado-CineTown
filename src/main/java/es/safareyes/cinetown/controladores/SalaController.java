@@ -1,5 +1,6 @@
 package es.safareyes.cinetown.controladores;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import es.safareyes.cinetown.dtos.SalaDTO;
 import es.safareyes.cinetown.servicios.SalaService;
 import lombok.AllArgsConstructor;
@@ -14,8 +15,11 @@ import java.util.List;
 @AllArgsConstructor
 public class SalaController {
 
+
     private SalaService service;
 
+
+    @PreAuthorize("hasAnyRole('ADMIN', 'TAQUILLA')")
     @GetMapping
     public List<SalaDTO> consultarSalasYCapacidades() {
         return service.consultarSalasYCapacidades();
